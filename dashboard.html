@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slide Creation Hub — Local Dashboard</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-panel: rgba(17, 24, 39, 0.7);
+      --bg-input: #1f2937;
+      --border-glow: rgba(99, 102, 241, 0.2);
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-glow: rgba(99, 102, 241, 0.4);
+      --accent-cyan: #06b6d4;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --font-display: 'Outfit', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --sidebar-width: 320px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+    }
+
+    /* Scrollbar Styling */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    /* Main Layout */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--bg-panel);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(16px);
+      display: flex;
+      flex-direction: column;
+      z-index: 10;
+    }
+
+    .sidebar-header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .sidebar-header h1 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sidebar-header h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .decks-container {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 8px;
+    }
+
+    .deck-item {
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .deck-item:hover, .deck-item.active {
+      background: rgba(99, 102, 241, 0.08);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .deck-item.active {
+      border-color: var(--accent);
+    }
+
+    .deck-item h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .deck-item span {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sidebar-footer {
+      padding: 20px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow: none;
+    }
+
+    /* Workspace */
+    .workspace {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .welcome-screen {
+      position: absolute;
+      inset: 0;
+      background: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      gap: 16px;
+    }
+
+    .welcome-screen h2 {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+    }
+
+    .welcome-screen p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 460px;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .workspace-header {
+      height: 72px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background-color: rgba(9, 13, 22, 0.5);
+      backdrop-filter: blur(8px);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .workspace-header h2 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .workspace-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .workspace-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Editor and Preview Split Panel */
+    .editor-panel {
+      flex: 1;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      background: #0d111b;
+    }
+
+    .editor-header {
+      padding: 12px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 12px;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .editor-textarea {
+      flex: 1;
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 24px;
+      color: #e5e7eb;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: none;
+    }
+
+    .preview-panel {
+      flex: 1.3;
+      display: flex;
+      flex-direction: column;
+      background: #000;
+      position: relative;
+    }
+
+    .preview-iframe-wrapper {
+      flex: 1;
+      position: relative;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preview-iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* Templates Modal Drawer */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal {
+      width: 90%;
+      max-width: 1100px;
+      height: 85vh;
+      background: var(--bg-deep);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      transform: translateY(30px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.show .modal {
+      transform: translateY(0);
+    }
+
+    .modal-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .modal-header .close-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      flex: 1;
+      display: flex;
+      overflow: hidden;
+    }
+
+    /* Template Grid vs Details */
+    .template-sidebar {
+      width: 320px;
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .form-control {
+      padding: 12px 16px;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 8px var(--border-glow);
+    }
+
+    .template-search {
+      margin-bottom: 16px;
+    }
+
+    .template-list-area {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px;
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .template-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      min-height: 310px;
+    }
+
+    .template-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(99, 102, 241, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .template-card.selected {
+      border-color: var(--accent);
+      background: rgba(99, 102, 241, 0.06);
+    }
+
+    .template-preview-img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      background: #111;
+    }
+
+    .template-card-content {
+      padding: 16px 16px 8px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .template-card-content h3 {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .template-card-content p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      flex: 1;
+      margin-bottom: 10px;
+    }
+
+    .template-card .template-tags {
+      padding: 0 16px 16px 16px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 10px;
+      padding: 4px 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      color: var(--text-muted);
+    }
+
+    .tag.accent-tag {
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 16px 24px;
+      background: #10b981;
+      color: #fff;
+      border-radius: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 200;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h1>Slide <span>Creation Hub</span></h1>
+    </div>
+    
+    <div class="decks-container">
+      <div class="section-title">Your Slide Decks</div>
+      <div id="decks-list">
+        <!-- Dynamically loaded decks -->
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="btn" id="open-create-modal">
+        <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+        New Presentation
+      </button>
+    </div>
+  </aside>
+
+  <!-- Workspace area -->
+  <main class="workspace">
+    <!-- Welcome screen when no deck is loaded -->
+    <div class="welcome-screen" id="welcome-screen">
+      <h2>Welcome to your slide hub</h2>
+      <p>Select an existing presentation from the sidebar or click "New Presentation" to scaffold a new one in isolation.</p>
+    </div>
+
+    <!-- Header bar -->
+    <div class="workspace-header">
+      <h2 id="current-deck-title">Presentation Title</h2>
+      <div class="workspace-actions">
+        <button class="btn btn-secondary" id="btn-open-browser" title="Open slide in full browser window">
+          Open in Tab
+        </button>
+        <button class="btn" id="btn-save" title="Save and compile changes (Ctrl+S)">
+          Save & Compile
+        </button>
+      </div>
+    </div>
+
+    <!-- Split Screen body -->
+    <div class="workspace-body">
+      <!-- Left: Editor -->
+      <div class="editor-panel">
+        <div class="editor-header">
+          <span>slides.md (Markdown outline)</span>
+          <span style="font-family: monospace;">Ctrl+S to compile</span>
+        </div>
+        <textarea class="editor-textarea" id="editor-textarea" placeholder="Load or write slide markdown here..." spellcheck="false"></textarea>
+      </div>
+
+      <!-- Right: Preview Frame -->
+      <div class="preview-panel">
+        <div class="preview-iframe-wrapper">
+          <iframe class="preview-iframe" id="preview-iframe" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Creation Modal -->
+  <div class="modal-overlay" id="create-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Scaffold New Presentation</h2>
+        <button class="close-btn" id="close-create-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Form settings -->
+        <div class="template-sidebar">
+          <div class="form-group">
+            <label for="topic-name">Topic Name</label>
+            <input type="text" class="form-control" id="topic-name" placeholder="e.g., Quantum Computing">
+          </div>
+          <div class="form-group">
+            <label for="topic-slug">Topic Slug (Folder Name)</label>
+            <input type="text" class="form-control" id="topic-slug" placeholder="e.g., quantum-computing">
+          </div>
+          <div style="flex: 1;"></div>
+          <button class="btn" id="btn-submit-create">Create & Compile</button>
+        </div>
+
+        <!-- Catalog Area -->
+        <div class="template-list-area">
+          <div class="form-group template-search">
+            <input type="text" class="form-control" id="search-templates" placeholder="Search templates by mood, occasion, name...">
+          </div>
+          <div class="template-grid" id="template-grid">
+            <!-- Dynamically populated templates -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast">Changes saved and compiled successfully!</div>
+
+  <script>
+    let templates = [];
+    let decks = [];
+    let selectedTemplateSlug = null;
+    let activeDeckSlug = null;
+
+    // Elements
+    const decksList = document.getElementById('decks-list');
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const currentDeckTitle = document.getElementById('current-deck-title');
+    const editorTextarea = document.getElementById('editor-textarea');
+    const previewIframe = document.getElementById('preview-iframe');
+    const btnSave = document.getElementById('btn-save');
+    const btnOpenBrowser = document.getElementById('btn-open-browser');
+    
+    // Modal Elements
+    const createModal = document.getElementById('create-modal');
+    const openCreateModalBtn = document.getElementById('open-create-modal');
+    const closeCreateModalBtn = document.getElementById('close-create-modal');
+    const topicNameInput = document.getElementById('topic-name');
+    const topicSlugInput = document.getElementById('topic-slug');
+    const templateGrid = document.getElementById('template-grid');
+    const btnSubmitCreate = document.getElementById('btn-submit-create');
+    const searchTemplatesInput = document.getElementById('search-templates');
+    const toast = document.getElementById('toast');
+
+    // Load templates and decks on startup
+    window.addEventListener('DOMContentLoaded', () => {
+      fetchTemplates();
+      fetchDecks();
+      setupEvents();
+    });
+
+    function setupEvents() {
+      // Create Modal toggle
+      openCreateModalBtn.addEventListener('click', () => {
+        createModal.classList.add('show');
+        topicNameInput.focus();
+      });
+      closeCreateModalBtn.addEventListener('click', () => {
+        createModal.classList.remove('show');
+      });
+
+      // Sync Slug naming from Name input
+      topicNameInput.addEventListener('input', () => {
+        const val = topicNameInput.value;
+        topicSlugInput.value = val.toLowerCase()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-');
+      });
+
+      // Submit new creation
+      btnSubmitCreate.addEventListener('click', submitCreateDeck);
+
+      // Search template catalog
+      searchTemplatesInput.addEventListener('input', filterTemplates);
+
+      // Save Slides content
+      btnSave.addEventListener('click', saveSlides);
+
+      // Open slide deck in new tab
+      btnOpenBrowser.addEventListener('click', () => {
+        if (activeDeckSlug) {
+          window.open(`/decks/${activeDeckSlug}/index.html`, '_blank');
+        }
+      });
+
+      // Ctrl+S keybinding
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+          e.preventDefault();
+          saveSlides();
+        }
+      });
+    }
+
+    async function fetchTemplates() {
+      try {
+        const res = await fetch('/api/templates');
+        const data = await res.json();
+        templates = data.templates;
+        renderTemplates();
+      } catch (err) {
+        console.error('Error fetching templates:', err);
+      }
+    }
+
+    async function fetchDecks() {
+      try {
+        const res = await fetch('/api/decks');
+        decks = await res.json();
+        renderDecks();
+      } catch (err) {
+        console.error('Error fetching decks:', err);
+      }
+    }
+
+    function renderDecks() {
+      decksList.innerHTML = '';
+      if (decks.length === 0) {
+        decksList.innerHTML = '<div style="font-size:12px; color:var(--text-muted); padding:10px;">No slide decks yet. Create one!</div>';
+        return;
+      }
+      
+      decks.forEach(deck => {
+        const item = document.createElement('div');
+        item.className = `deck-item ${activeDeckSlug === deck.slug ? 'active' : ''}`;
+        item.innerHTML = `
+          <h3>${deck.name}</h3>
+          <span>Template: ${deck.template}</span>
+        `;
+        item.addEventListener('click', () => loadDeck(deck.slug, deck.name));
+        decksList.appendChild(item);
+      });
+    }
+
+    function renderTemplates() {
+      templateGrid.innerHTML = '';
+      templates.forEach(tpl => {
+        const card = document.createElement('div');
+        card.className = `template-card ${selectedTemplateSlug === tpl.slug ? 'selected' : ''}`;
+        
+        const imgUrl = tpl.screenshots && tpl.screenshots.length > 0 
+          ? `/screenshots/${tpl.screenshots[0]}` 
+          : '';
+
+        card.innerHTML = `
+          ${imgUrl ? `<img src="${imgUrl}" class="template-preview-img" alt="${tpl.name} preview" />` : ''}
+          <div class="template-card-content">
+            <h3>${tpl.name}</h3>
+            <p>${tpl.tagline}</p>
+          </div>
+          <div class="template-tags">
+            <span class="tag accent-tag">${tpl.scheme}</span>
+            <span class="tag">${tpl.formality} formality</span>
+            ${tpl.mood.slice(0, 2).map(m => `<span class="tag">${m}</span>`).join('')}
+          </div>
+        `;
+        card.addEventListener('click', () => selectTemplate(tpl.slug));
+        templateGrid.appendChild(card);
+      });
+    }
+
+    function selectTemplate(slug) {
+      selectedTemplateSlug = slug;
+      renderTemplates();
+    }
+
+    function filterTemplates() {
+      const query = searchTemplatesInput.value.toLowerCase();
+      const cards = templateGrid.querySelectorAll('.template-card');
+      
+      templates.forEach((tpl, idx) => {
+        const matches = 
+          tpl.name.toLowerCase().includes(query) ||
+          tpl.tagline.toLowerCase().includes(query) ||
+          tpl.mood.some(m => m.toLowerCase().includes(query)) ||
+          tpl.occasion.some(o => o.toLowerCase().includes(query)) ||
+          tpl.tone.some(t => t.toLowerCase().includes(query));
+          
+        cards[idx].style.display = matches ? 'flex' : 'none';
+      });
+    }
+
+    async function loadDeck(slug, name) {
+      activeDeckSlug = slug;
+      welcomeScreen.style.display = 'none';
+      currentDeckTitle.textContent = name;
+      
+      // Update active sidebar state
+      document.querySelectorAll('.deck-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      const activeItem = Array.from(decksList.children).find(child => 
+        child.querySelector('h3').textContent === name
+      );
+      if (activeItem) activeItem.classList.add('active');
+
+      try {
+        const res = await fetch(`/api/decks/${slug}/slides`);
+        const data = await res.json();
+        editorTextarea.value = data.markdown;
+        
+        // Load iframe preview with timestamp to bust cache
+        previewIframe.src = `/decks/${slug}/index.html?t=${Date.now()}`;
+      } catch (err) {
+        console.error('Error loading deck:', err);
+      }
+    }
+
+    async function submitCreateDeck() {
+      const topicName = topicNameInput.value.trim();
+      const topicSlug = topicSlugInput.value.trim();
+      
+      if (!topicName || !topicSlug) {
+        alert('Please fill out the Topic Name and Slug.');
+        return;
+      }
+      if (!selectedTemplateSlug) {
+        alert('Please select a template design from the catalog list.');
+        return;
+      }
+
+      btnSubmitCreate.disabled = true;
+      btnSubmitCreate.textContent = 'Generating...';
+
+      try {
+        const res = await fetch('/api/decks/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            topicSlug,
+            templateSlug: selectedTemplateSlug,
+            topicName
+          })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          createModal.classList.remove('show');
+          
+          // Reset fields
+          topicNameInput.value = '';
+          topicSlugInput.value = '';
+          selectedTemplateSlug = null;
+          
+          await fetchDecks();
+          loadDeck(data.deckSlug, topicName);
+        } else {
+          alert(`Creation failed: ${data.error}`);
+        }
+      } catch (err) {
+        console.error('Error creating deck:', err);
+        alert('An error occurred during deck generation.');
+      } finally {
+        btnSubmitCreate.disabled = false;
+        btnSubmitCreate.textContent = 'Create & Compile';
+      }
+    }
+
+    async function saveSlides() {
+      if (!activeDeckSlug) return;
+      
+      btnSave.disabled = true;
+      btnSave.textContent = 'Saving...';
+      
+      const markdownVal = editorTextarea.value;
+
+      try {
+        const res = await fetch(`/api/decks/${activeDeckSlug}/slides`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ markdown: markdownVal })
+        });
+        
+        const data = await res.json();
+        if (data.success) {
+          // Success Feedback
+          showToast();
+          // Reload preview frame to display changes
+          previewIframe.src = `/decks/${activeDeckSlug}/index.html?t=${Date.now()}`;
+        } else {
+          alert(`Compile error: ${data.error}`);
+        }
+      } catch (err) {
+        console.error('Error compiling slides:', err);
+        alert('Failed to connect to the server compilation endpoint.');
+      } finally {
+        btnSave.disabled = false;
+        btnSave.textContent = 'Save & Compile';
+      }
+    }
+
+    function showToast() {
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+{
+  "agent_instruction_files": [],
+  "ci": [],
+  "clone_mode": "opensrc-cache",
+  "commands": [],
+  "directories": {
+    "generated_or_low_value": [],
+    "top_level": [
+      ".claude-plugin/",
+      "bold-template-pack/",
+      "plugins/",
+      "scripts/"
+    ],
+    "zones": [
+      {
+        "path": "bold-template-pack/",
+        "purpose": "source or project area"
+      },
+      {
+        "path": "plugins/",
+        "purpose": "source or project area"
+      },
+      {
+        "path": "scripts/",
+        "purpose": "source or project area"
+      }
+    ]
+  },
+  "docs": [],
+  "ecosystems": [],
+  "edit_policy": "read-only",
+  "examples": [],
+  "files": {
+    "extensions": [
+      [
+        ".md",
+        79
+      ],
+      [
+        ".sh",
+        4
+      ],
+      [
+        "[no extension]",
+        2
+      ],
+      [
+        ".css",
+        2
+      ],
+      [
+        ".js",
+        2
+      ],
+      [
+        ".json",
+        2
+      ],
+      [
+        ".py",
+        2
+      ]
+    ],
+    "largest": [
+      {
+        "bytes": 54586,
+        "path": "bold-template-pack/templates/bold-poster/design.md"
+      },
+      {
+        "bytes": 51608,
+        "path": "bold-template-pack/templates/blue-professional/design.md"
+      },
+      {
+        "bytes": 49714,
+        "path": "bold-template-pack/templates/sakura-chroma/design.md"
+      },
+      {
+        "bytes": 48984,
+        "path": "bold-template-pack/templates/long-table/design.md"
+      },
+      {
+        "bytes": 46992,
+        "path": "bold-template-pack/templates/biennale-yellow/design.md"
+      },
+      {
+        "bytes": 46537,
+        "path": "bold-template-pack/templates/stencil-tablet/design.md"
+      },
+      {
+        "bytes": 46458,
+        "path": "bold-template-pack/templates/block-frame/design.md"
+      },
+      {
+        "bytes": 46270,
+        "path": "bold-template-pack/templates/retro-windows/design.md"
+      },
+      {
+        "bytes": 45749,
+        "path": "bold-template-pack/templates/pink-script/design.md"
+      },
+      {
+        "bytes": 45544,
+        "path": "bold-template-pack/templates/grove/design.md"
+      },
+      {
+        "bytes": 45165,
+        "path": "bold-template-pack/templates/scatterbrain/design.md"
+      },
+      {
+        "bytes": 45073,
+        "path": "bold-template-pack/templates/emerald-editorial/design.md"
+      },
+      {
+        "bytes": 44748,
+        "path": "bold-template-pack/templates/coral/design.md"
+      },
+      {
+        "bytes": 44709,
+        "path": "bold-template-pack/templates/8-bit-orbit/design.md"
+      },
+      {
+        "bytes": 44593,
+        "path": "bold-template-pack/templates/soft-editorial/design.md"
+      },
+      {
+        "bytes": 44168,
+        "path": "bold-template-pack/templates/vellum/design.md"
+      },
+      {
+        "bytes": 44002,
+        "path": "bold-template-pack/templates/retro-zine/design.md"
+      },
+      {
+        "bytes": 43279,
+        "path": "bold-template-pack/templates/cobalt-grid/design.md"
+      },
+      {
+        "bytes": 43220,
+        "path": "bold-template-pack/templates/pin-and-paper/design.md"
+      },
+      {
+        "bytes": 40414,
+        "path": "bold-template-pack/templates/capsule/design.md"
+      }
+    ],
+    "top_level_files": [
+      ".gitignore",
+      "animation-patterns.md",
+      "html-template.md",
+      "LICENSE",
+      "README.md",
+      "SKILL.md",
+      "STYLE_PRESETS.md",
+      "viewport-base.css"
+    ],
+    "tracked_count": 93
+  },
+  "indexed_at": "2026-06-10T21:55:42.993097+00:00",
+  "known_gaps": [
+    "No build/test/lint commands were detected from supported manifests.",
+    "No package manifests were detected by the scanner."
+  ],
+  "licenses": [
+    "LICENSE"
+  ],
+  "local_path": "/Users/fatihkarahan/.opensrc/repos/github.com/zarazhangrui/frontend-slides/main",
+  "name": "frontend-slides",
+  "packages": [],
+  "provenance": {
+    "is_git_repo": false,
+    "requested_ref": "main",
+    "upstream_url": "https://github.com/zarazhangrui/frontend-slides"
+  },
+  "readmes": [
+    "README.md",
+    "bold-template-pack/README.md",
+    "plugins/frontend-slides/skills/frontend-slides/bold-template-pack/README.md"
+  ],
+  "relative_local_path": "/Users/fatihkarahan/.opensrc/repos/github.com/zarazhangrui/frontend-slides/main",
+  "schema_version": "1.0",
+  "skill_version": "1.0.0",
+  "summary": "Frontend Slides: A coding-agent skill for creating stunning HTML presentations \u2014 from scratch or by converting PowerPoint files. It is packaged as a Claude Code plugin, and the core `SKILL.md` can also be read by other coding agents with filesystem and shell access. (from `README.md`; confidence: medium).",
+  "tests": [],
+  "trust_level": "unknown"
+}

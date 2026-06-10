@@ -1,0 +1,186 @@
+{
+  "agent_instruction_files": [
+    "AGENTS.md"
+  ],
+  "ci": [],
+  "clone_mode": "opensrc-cache",
+  "commands": [],
+  "directories": {
+    "generated_or_low_value": [],
+    "top_level": [
+      "runtime/",
+      "screenshots/",
+      "scripts/",
+      "templates/"
+    ],
+    "zones": [
+      {
+        "path": "runtime/",
+        "purpose": "source or project area"
+      },
+      {
+        "path": "screenshots/",
+        "purpose": "source or project area"
+      },
+      {
+        "path": "scripts/",
+        "purpose": "source or project area"
+      },
+      {
+        "path": "templates/",
+        "purpose": "source or project area"
+      }
+    ]
+  },
+  "docs": [],
+  "ecosystems": [],
+  "edit_policy": "read-only",
+  "examples": [],
+  "files": {
+    "extensions": [
+      [
+        ".png",
+        102
+      ],
+      [
+        ".md",
+        36
+      ],
+      [
+        ".json",
+        35
+      ],
+      [
+        ".html",
+        34
+      ],
+      [
+        ".js",
+        11
+      ],
+      [
+        "[no extension]",
+        2
+      ],
+      [
+        ".mjs",
+        2
+      ]
+    ],
+    "largest": [
+      {
+        "bytes": 2259186,
+        "path": "screenshots/scatterbrain-1.png"
+      },
+      {
+        "bytes": 2095959,
+        "path": "screenshots/scatterbrain-4.png"
+      },
+      {
+        "bytes": 1967586,
+        "path": "screenshots/capsule-1.png"
+      },
+      {
+        "bytes": 1961227,
+        "path": "screenshots/pink-script-8.png"
+      },
+      {
+        "bytes": 1952304,
+        "path": "screenshots/pink-script-1.png"
+      },
+      {
+        "bytes": 1948772,
+        "path": "screenshots/pink-script-4.png"
+      },
+      {
+        "bytes": 1665291,
+        "path": "screenshots/pin-and-paper-1.png"
+      },
+      {
+        "bytes": 1371904,
+        "path": "screenshots/8-bit-orbit-1.png"
+      },
+      {
+        "bytes": 1154965,
+        "path": "screenshots/8-bit-orbit-6.png"
+      },
+      {
+        "bytes": 1130684,
+        "path": "screenshots/8-bit-orbit-5.png"
+      },
+      {
+        "bytes": 1111967,
+        "path": "screenshots/scatterbrain-8.png"
+      },
+      {
+        "bytes": 1087038,
+        "path": "screenshots/pin-and-paper-3.png"
+      },
+      {
+        "bytes": 939163,
+        "path": "screenshots/capsule-8.png"
+      },
+      {
+        "bytes": 877301,
+        "path": "screenshots/retro-zine-8.png"
+      },
+      {
+        "bytes": 718440,
+        "path": "screenshots/capsule-4.png"
+      },
+      {
+        "bytes": 604176,
+        "path": "screenshots/pin-and-paper-11.png"
+      },
+      {
+        "bytes": 507838,
+        "path": "screenshots/biennale-yellow-1.png"
+      },
+      {
+        "bytes": 405480,
+        "path": "screenshots/retro-zine-1.png"
+      },
+      {
+        "bytes": 377591,
+        "path": "screenshots/retro-zine-4.png"
+      },
+      {
+        "bytes": 346313,
+        "path": "screenshots/biennale-yellow-8.png"
+      }
+    ],
+    "top_level_files": [
+      ".gitignore",
+      "AGENTS.md",
+      "index.json",
+      "LICENSE",
+      "README.md"
+    ],
+    "tracked_count": 222
+  },
+  "indexed_at": "2026-06-10T21:55:57.983218+00:00",
+  "known_gaps": [
+    "No build/test/lint commands were detected from supported manifests.",
+    "No package manifests were detected by the scanner."
+  ],
+  "licenses": [
+    "LICENSE"
+  ],
+  "local_path": "/Users/fatihkarahan/.opensrc/repos/github.com/zarazhangrui/beautiful-html-templates/main",
+  "name": "beautiful-html-templates",
+  "packages": [],
+  "provenance": {
+    "is_git_repo": false,
+    "requested_ref": "default",
+    "upstream_url": "https://github.com/zarazhangrui/beautiful-html-templates"
+  },
+  "readmes": [
+    "README.md"
+  ],
+  "relative_local_path": "/Users/fatihkarahan/.opensrc/repos/github.com/zarazhangrui/beautiful-html-templates/main",
+  "schema_version": "1.0",
+  "skill_version": "1.0.0",
+  "summary": "beautiful-html-templates: A library of reusable HTML slide templates designed so that any coding agent can pick the right one and produce a beautiful deck on the user's behalf, automatically. (from `README.md`; confidence: medium).",
+  "tests": [],
+  "trust_level": "unknown"
+}

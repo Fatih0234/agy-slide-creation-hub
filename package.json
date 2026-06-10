@@ -1,0 +1,15 @@
+{
+  "name": "slide-creation-hub",
+  "version": "1.0.0",
+  "description": "Local workspace manager and compiler for HTML presentation slides",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0-rc.12",
+    "express": "^4.19.2",
+    "marked": "^12.0.1"
+  },
+  "type": "module"
+}
